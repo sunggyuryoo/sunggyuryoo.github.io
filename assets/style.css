@@ -92,6 +92,7 @@ svg { width:16px; height:16px; flex:none; vertical-align:middle; }
 .section-label { margin:35px 0 0; font-size:14px; font-weight:500; letter-spacing:0.2px; }
 .record { border-bottom:1px solid var(--line); padding:25px 0; display:grid; grid-template-columns:150px minmax(0,1fr); gap:30px; }
 .conferences-list .record { display:block; }
+.conference-upcoming { color:#2b6090; white-space:nowrap; }
 .presentation-label { white-space:nowrap; }
 .presentation-award { color:#c62828; }
 .publications-list .record { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr); align-items:center; gap:36px; padding-block:30px; }

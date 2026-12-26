@@ -38,6 +38,39 @@ document.querySelectorAll('[data-filter-scope]').forEach(scope => {
   apply();
 });
 
+// Both lists use the last instant of the conference in the venue's local time.
+const conferenceDates = document.querySelectorAll('[data-conference-end]');
+if (conferenceDates.length) {
+  let timer;
+  const updateUpcoming = () => {
+    clearTimeout(timer);
+    const now = Date.now();
+    let nextChange = Infinity;
+    conferenceDates.forEach(date => {
+      const end = Date.parse(date.dataset.conferenceEnd);
+      const label = date.querySelector('.conference-upcoming');
+      if (!Number.isFinite(end) || end < now) {
+        label?.remove();
+        return;
+      }
+      if (!label) {
+        const upcoming = document.createElement('span');
+        upcoming.className = 'conference-upcoming';
+        upcoming.textContent = ' · Upcoming';
+        date.append(upcoming);
+      }
+      nextChange = Math.min(nextChange, end + 1);
+    });
+    // Recheck long waits daily to stay within the browser timer limit.
+    if (Number.isFinite(nextChange)) {
+      timer = setTimeout(updateUpcoming, Math.min(nextChange - Date.now(), 86400000));
+    }
+  };
+  updateUpcoming();
+  window.addEventListener('pageshow', updateUpcoming);
+  document.addEventListener('visibilitychange', updateUpcoming);
+}
+
 // The downloadable preview includes every page in one file. The deployed site
 // uses ordinary HTML links; this router runs only inside that preview file.
 if (document.body.hasAttribute('data-standalone-preview')) {
