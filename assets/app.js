@@ -48,23 +48,14 @@ if (conferenceDates.length) {
     let nextChange = Infinity;
     conferenceDates.forEach(date => {
       const end = Date.parse(date.dataset.conferenceEnd);
-      const active = Number.isFinite(end) && end >= now;
-      const compact = date.closest('.compact-meta');
-      // On the home page the date itself carries the status.
-      if (compact) {
-        date.classList.toggle('conference-upcoming', active);
-        if (active) date.title = 'Upcoming';
-        else date.removeAttribute('title');
-      }
-      const label = date.querySelector('[data-upcoming-label]');
-      if (!active) {
+      const label = date.querySelector('.conference-upcoming');
+      if (!Number.isFinite(end) || end < now) {
         label?.remove();
         return;
       }
       if (!label) {
         const upcoming = document.createElement('span');
-        upcoming.dataset.upcomingLabel = '';
-        upcoming.className = compact ? 'sr-only' : 'conference-upcoming';
+        upcoming.className = 'conference-upcoming';
         upcoming.textContent = ' · Upcoming';
         date.append(upcoming);
       }
