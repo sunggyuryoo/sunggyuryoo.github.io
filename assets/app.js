@@ -56,7 +56,7 @@ if (conferenceDates.length) {
       if (!label) {
         const upcoming = document.createElement('span');
         upcoming.className = 'conference-upcoming';
-        upcoming.textContent = ' · Upcoming';
+        upcoming.textContent = ' Upcoming';
         date.append(upcoming);
       }
       nextChange = Math.min(nextChange, end + 1);
