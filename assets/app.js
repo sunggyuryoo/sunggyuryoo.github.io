@@ -71,6 +71,42 @@ if (conferenceDates.length) {
   document.addEventListener('visibilitychange', updateUpcoming);
 }
 
+const emailButton = document.querySelector('.email-copy');
+if (emailButton) {
+  const address = emailButton.querySelector('[data-email]');
+  const status = document.querySelector('.email-copy-status');
+  let clearMessage;
+  let copying = false;
+
+  emailButton.addEventListener('click', async () => {
+    if (copying) return;
+    copying = true;
+    clearTimeout(clearMessage);
+    status.textContent = '';
+    try {
+      const text = address.textContent.trim();
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        // Older browsers can copy selected text during a click.
+        const selection = window.getSelection();
+        selection.selectAllChildren(address);
+        if (selection.toString() !== text || !document.execCommand('copy')) {
+          throw new Error('Copy unavailable');
+        }
+        selection.removeAllRanges();
+      }
+      status.textContent = 'Copied!';
+      clearMessage = setTimeout(() => { status.textContent = ''; }, 2000);
+    } catch {
+      status.textContent = 'Please copy the email address manually.';
+      window.getSelection()?.selectAllChildren(address);
+    } finally {
+      copying = false;
+    }
+  });
+}
+
 // The downloadable preview includes every page in one file. The deployed site
 // uses ordinary HTML links; this router runs only inside that preview file.
 if (document.body.hasAttribute('data-standalone-preview')) {
